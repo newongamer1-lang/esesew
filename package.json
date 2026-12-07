@@ -1,0 +1,12 @@
+{
+  "name": "koolp-medical-vault",
+  "version": "1.0.0",
+  "description": "Backend website storing user emergency data into koolp folder with phone OTP deduplication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

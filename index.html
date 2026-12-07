@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koolp Medical Data Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- STEP 1: SELECT LANGUAGE -->
+    <section id="step-1" class="card active">
+      <h1>Select Language / भाषा छान्नुहोस्</h1>
+      <div class="lang-options">
+        <button type="button" class="btn-choice" data-lang="en">English</button>
+        <button type="button" class="btn-choice" data-lang="ne">नेपाली (Nepali)</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: PHONE & OTP -->
+    <section id="step-2" class="card">
+      <button type="button" class="back-btn" data-back="1" data-i18n="back">← Back</button>
+      <h2 data-i18n="otpTitle">Enter Phone Number & Verify OTP</h2>
+
+      <div class="row">
+        <select id="countryCode" class="input code-select">
+          <option value="+977">+977 (NP)</option>
+          <option value="+91">+91 (IN)</option>
+          <option value="+1">+1 (US)</option>
+          <option value="+44">+44 (UK)</option>
+          <option value="+61">+61 (AU)</option>
+          <option value="+81">+81 (JP)</option>
+          <option value="+971">+971 (AE)</option>
+          <option value="+974">+974 (QA)</option>
+          <option value="+966">+966 (SA)</option>
+          <option value="+60">+60 (MY)</option>
+          <option value="+82">+82 (KR)</option>
+        </select>
+        <input type="tel" id="phoneInput" class="input" placeholder="98XXXXXXXX" />
+        <button type="button" id="btnSendOtp" class="btn primary" data-i18n="sendOtp">Send OTP</button>
+      </div>
+
+      <div id="otpArea" class="hidden">
+        <p class="otp-hint"><span data-i18n="otpSentMsg">OTP Code:</span> <strong id="otpDisplay"></strong></p>
+        <div class="row">
+          <input type="text" id="otpInput" class="input" maxlength="4" placeholder="4-digit OTP" />
+          <button type="button" id="btnVerifyOtp" class="btn primary" data-i18n="verifyOtp">Verify OTP</button>
+        </div>
+      </div>
+      <p id="step2Error" class="error"></p>
+    </section>
+
+    <!-- STEP 3: ENTER NEW DATA OR CHANGE DATA -->
+    <section id="step-3" class="card">
+      <button type="button" class="back-btn" data-back="2" data-i18n="back">← Back</button>
+      <p class="verified-tag" id="verifiedPhoneTag"></p>
+      <h2 data-i18n="chooseMode">Choose Option</h2>
+      <div class="mode-options">
+        <button type="button" id="btnNewData" class="btn-choice" data-i18n="enterNew">Enter New Data</button>
+        <button type="button" id="btnChangeData" class="btn-choice" data-i18n="changeData">Change Data</button>
+      </div>
+      <p id="modeNote" class="note"></p>
+    </section>
+
+    <!-- STEP 4: REQUIRED FORM -->
+    <section id="step-4" class="card">
+      <button type="button" class="back-btn" data-back="3" data-i18n="back">← Back</button>
+      <h2 data-i18n="formTitle">User Information</h2>
+
+      <form id="userForm">
+        <!-- Name -->
+        <label data-i18n="nameLabel">Full Name *</label>
+        <input type="text" id="fullName" class="input" required />
+
+        <!-- Location of Nepal with small unit -->
+        <label data-i18n="locationLabel">Location of Nepal (Province, District, Municipality, Ward, Tole) *</label>
+        <div class="grid-2">
+          <select id="province" class="input" required></select>
+          <select id="district" class="input" required></select>
+          <input type="text" id="municipality" class="input" data-i18n-ph="muniPh" placeholder="Municipality / Rural Municipality *" required />
+          <input type="number" id="ward" class="input" min="1" max="35" data-i18n-ph="wardPh" placeholder="Ward No. *" required />
+        </div>
+        <input type="text" id="tole" class="input mt-8" data-i18n-ph="tolePh" placeholder="Tole / Village / Street (Small Unit)" />
+
+        <!-- DOB -->
+        <label data-i18n="dobLabel">Date of Birth *</label>
+        <input type="date" id="dob" class="input" required />
+
+        <!-- Health Problem & Description -->
+        <label data-i18n="healthLabel">Health Problem *</label>
+        <input type="text" id="healthProblem" class="input" data-i18n-ph="healthPh" placeholder="e.g. Asthma, Diabetes, None" required />
+
+        <label data-i18n="healthDescLabel">Health Problem Description</label>
+        <textarea id="healthDescription" class="input" rows="3" data-i18n-ph="healthDescPh" placeholder="Details, allergies, or medicines..."></textarea>
+
+        <!-- 5 Emergency Contact Numbers -->
+        <label data-i18n="contactsLabel">5 Emergency Contact Numbers *</label>
+        <div class="contacts-grid">
+          <input type="tel" class="input em-contact" placeholder="Emergency Contact 1 *" required />
+          <input type="tel" class="input em-contact" placeholder="Emergency Contact 2 *" required />
+          <input type="tel" class="input em-contact" placeholder="Emergency Contact 3 *" required />
+          <input type="tel" class="input em-contact" placeholder="Emergency Contact 4 *" required />
+          <input type="tel" class="input em-contact" placeholder="Emergency Contact 5 *" required />
+        </div>
+
+        <!-- Blood Group & Organ Donor -->
+        <div class="grid-2">
+          <div>
+            <label data-i18n="bloodLabel">Blood Group *</label>
+            <select id="bloodGroup" class="input" required>
+              <option value="">-- Select --</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="donorLabel">Organ Donor *</label>
+            <select id="organDonor" class="input" required>
+              <option value="">-- Select --</option>
+              <option value="Yes" data-i18n="yes">Yes</option>
+              <option value="No" data-i18n="no">No</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="formError" class="error"></p>
+        <p id="formSuccess" class="success"></p>
+
+        <button type="submit" class="btn primary full" data-i18n="submitBtn">Save Data to koolp Folder</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/nepalData.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
